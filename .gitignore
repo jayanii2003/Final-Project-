@@ -1,0 +1,42 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Python environments and caches
+.venv/
+.venv313/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local configuration
+.env
+.env.local
+.env.production
+*.pem
+*.key
+
+# Database, created on first run
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backend/database/*.db*
+chroma_db/
+
+# Logs and scratch
+*.log
+*.pid
+*.tmp
+.DS_Store
+Thumbs.db
+cloudflared.exe
