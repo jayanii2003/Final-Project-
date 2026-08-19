@@ -1,0 +1,29 @@
+# One command runs the whole platform:
+#
+#     docker compose up
+#
+# Then open http://localhost:3000
+#
+# Everything is inside the container: the website, the API, the database and the
+# search index. Nothing is sent anywhere and no accounts or keys are needed.
+services:
+  adaptiq:
+    build: .
+    image: adaptiq:latest
+    container_name: adaptiq
+    ports:
+      - "3000:3000"
+    environment:
+      ENVIRONMENT: development
+      RAG_EMBEDDING_BACKEND: hashing
+      NEXT_PUBLIC_API_URL: /api
+      BACKEND_ORIGIN: http://127.0.0.1:8000
+      TYPINGDNA_MATCH_THRESHOLD: "40"
+    volumes:
+      # Keeps accounts, attempts and progress between restarts. Delete this
+      # named volume to start again with fresh demo data.
+      - adaptiq-data:/app/backend/database
+    restart: unless-stopped
+
+volumes:
+  adaptiq-data:

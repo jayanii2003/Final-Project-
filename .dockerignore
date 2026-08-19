@@ -1,0 +1,15 @@
+**/node_modules
+**/.next
+**/.venv
+**/.venv313
+**/__pycache__
+**/.pytest_cache
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.pyc
+**/*.log
+backend/.env
+frontend/.env.local
+cloudflared.exe
+*.zip

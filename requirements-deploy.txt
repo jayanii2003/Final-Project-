@@ -1,0 +1,22 @@
+# Slim dependency set for hosted deployment.
+#
+# sentence-transformers and torch are deliberately absent. They add well over a
+# gigabyte and exceed the memory of every free tier, and the platform already
+# falls back to its built-in hashing encoder when they are missing. Retrieval
+# still runs dense similarity fused with BM25; only the embedding quality
+# changes, and the fallback was verified to return the correct passages.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+SQLAlchemy>=2.0
+pydantic>=2.7
+email-validator>=2.1
+pydantic-settings>=2.3
+python-dotenv>=1.0
+psycopg[binary]>=3.2
+cryptography>=42.0
+PyJWT>=2.8
+passlib>=1.7.4
+numpy>=1.26
+httpx>=0.27
+firebase-admin>=6.5
