@@ -1,0 +1,40 @@
+# ── Web framework ────────────────────────────────────────────────────────────
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+
+# ── Data / ORM ───────────────────────────────────────────────────────────────
+SQLAlchemy>=2.0
+pydantic>=2.7
+# EmailStr validation in the auth schemas requires this extra.
+email-validator>=2.1
+pydantic-settings>=2.3
+python-dotenv>=1.0
+
+# PostgreSQL driver (psycopg 3). Only needed when DATABASE_URL points at Postgres.
+psycopg[binary]>=3.2
+
+# ── Security / crypto ────────────────────────────────────────────────────────
+# AES-256-GCM envelope encryption for behavioural + biometric data at rest.
+cryptography>=42.0
+PyJWT>=2.8
+# Legacy-hash support only. Databases created by the original implementation
+# store passlib sha256_crypt digests; this lets those accounts sign in once and
+# be re-hashed to PBKDF2 automatically. Removable once no legacy hash remains.
+passlib>=1.7.4
+
+# ── Numerics (RL agent, IRT, RAG vector maths) ───────────────────────────────
+numpy>=1.26
+
+# ── External services ────────────────────────────────────────────────────────
+httpx>=0.27          # TypingDNA REST client + LLM calls
+firebase-admin>=6.5  # Firebase Auth token verification
+
+# ── Testing ──────────────────────────────────────────────────────────────────
+pytest>=8.0
+pytest-asyncio>=0.23
+
+# ── Optional extras (import-guarded; install only if you use them) ───────────
+# anthropic>=0.40          # LLM generation for RAG micro-lessons
+# openai>=1.40             # alternative LLM provider
+# sentence-transformers     # dense embeddings instead of the built-in hashing encoder
